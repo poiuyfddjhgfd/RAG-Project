@@ -1,0 +1,89 @@
+Title: Correlation vs Covariance in Statistics
+
+Introduction
+
+In statistics and data science, understanding relationships between variables is extremely important.
+Two fundamental measures used to describe relationships between variables are Covariance and Correlation.
+
+Both covariance and correlation measure how two variables move together. However, they differ in scale, interpretation, and use cases.
+
+---
+
+Section 1: Covariance
+
+Covariance measures the direction of the relationship between two variables.
+
+- If two variables increase together, the covariance is positive.
+- If one variable increases while the other decreases, the covariance is negative.
+
+Formula for Covariance:
+
+    Cov(X, Y) = Σ (Xi − X̄)(Yi − Ȳ) / (n − 1)
+
+Where:
+    Xi = individual value of variable X
+    Yi = individual value of variable Y
+    X̄  = mean of X
+    Ȳ  = mean of Y
+    n  = number of observations
+
+Interpretation:
+- Positive covariance → variables move in the same direction
+- Negative covariance → variables move in opposite directions
+- Zero covariance → no linear relationship
+
+Limitation:
+- Covariance is NOT normalized, so its magnitude depends on the units of the variables.
+- It is difficult to compare covariance values across different datasets or variable scales.
+
+---
+
+Section 2: Correlation
+
+Correlation measures both the direction AND the strength of the relationship between two variables.
+It is a normalized version of covariance.
+
+Formula for Pearson Correlation Coefficient:
+
+    r(X, Y) = Cov(X, Y) / (σX × σY)
+
+Where:
+    σX = standard deviation of X
+    σY = standard deviation of Y
+
+Range:
+    -1 ≤ r ≤ +1
+
+Interpretation:
+    r = +1  → Perfect positive linear relationship
+    r = -1  → Perfect negative linear relationship
+    r =  0  → No linear relationship
+    0 < r < 1 → Partial positive correlation
+   -1 < r < 0 → Partial negative correlation
+
+---
+
+Section 3: Key Differences
+
+| Feature        | Covariance                          | Correlation                          |
+|----------------|--------------------------------------|--------------------------------------|
+| Definition     | Measures direction of relationship   | Measures direction + strength        |
+| Range          | (-∞, +∞)                            | [-1, +1]                             |
+| Units          | Product of units of X and Y          | Dimensionless (no units)             |
+| Normalization  | Not normalized                       | Normalized                           |
+| Comparability  | Hard to compare across datasets      | Easy to compare across datasets      |
+
+---
+
+Section 4: When to Use Which?
+
+- Use Covariance when you only need to know the direction of relationship and units don't matter.
+- Use Correlation when you want to compare the strength of relationships across different variable pairs or datasets.
+- Correlation is generally preferred in data science and ML for feature analysis due to its interpretability.
+
+---
+
+Notes for RAG Project:
+- These two metrics are commonly used in EDA (Exploratory Data Analysis).
+- Correlation matrices are widely used for feature selection in ML pipelines.
+- Pearson correlation assumes linear relationships; for non-linear, use Spearman or Kendall correlation.
